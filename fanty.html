@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Шапка Артура · Фанты в Норе</title>
+<style>
+*{box-sizing:border-box}
+:root{--gold:#edcc92;--line:#c49754;--cream:#fff0d1;color-scheme:dark}
+body{margin:0;display:grid;place-items:center;font:16px/1.4 Georgia,'Times New Roman',serif;color:var(--cream);background:transparent;min-height:100dvh}
+body.solo{background:#100f0b radial-gradient(ellipse at top,#48301d,transparent 80%);padding:14px}
+main{position:relative;isolation:isolate;width:100%;max-width:760px;background:radial-gradient(ellipse at top,#31504280,transparent 66%),linear-gradient(130deg,#172e26,#152b22 55%,#0f211b);border:1px solid #917142;border-radius:15px;padding:clamp(14px,3.4vw,26px) clamp(14px,6.8vw,54px) clamp(13px,2.8vw,21px);height:clamp(426px,100dvh,700px);display:flex;flex-direction:column;text-align:center;box-shadow:inset 0 0 0 5px #14281f,inset 0 0 0 6px #9e7a436e}
+.solo main{height:clamp(465px,96vw,685px)}
+.rule{display:flex;gap:10px;align-items:center;justify-content:center;width:100%;font:17px/1 Georgia;color:var(--gold)}
+.rule:before,.rule:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#c8975033,#e4be7c99)}
+.rule:after{transform:rotate(180deg)}
+h1,h2{color:var(--gold);font-weight:normal;text-wrap:balance}
+h1{font-size:clamp(25px,5.1vw,37px);margin:5px 0 3px;line-height:1.14}
+header p{font:italic clamp(14px,2.4vw,17px)/1.32 Georgia,serif;margin:6px auto clamp(12px,2.8vw,22px);text-wrap:balance;color:#f1e4ca}
+#notes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));flex:1;gap:clamp(6px,1.7vw,14px);margin-bottom:clamp(9px,2.4vw,18px);min-height:0}
+button{cursor:pointer;touch-action:manipulation;color:inherit;appearance:none;font:inherit;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #f7c777;outline-offset:2px}
+.ticket{border:1px solid #d1b37870;border-radius:65px 65px 13px 13px;position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5%;padding:7% 0 4%;background:radial-gradient(ellipse at 50% 13%,#fff3b00c,transparent 70%),linear-gradient(165deg,#3050429c,#1c382dc9);box-shadow:inset 0 1px 0 #ffefd915,0 4px 7px #090a071c;min-height:0;min-width:0}
+.note{width:76%;height:61%;display:block;overflow:visible;transform:rotate(var(--tilt));filter:drop-shadow(0 4px 2px #0909067d);transition:transform .2s ease}
+.ticket b{font:600 clamp(12px,2.1vw,15px)/1.2 Georgia,serif;letter-spacing:.11em;color:#f9e7c2}
+.ticket:hover,.ticket:focus-visible{background-color:#6d4e2e;border-color:var(--gold)}
+.ticket:is(:hover,:focus-visible) .note{transform:translateY(-3px) rotate(0deg) scale(1.08)}
+dialog{padding:0;max-width:none;width:min(484px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:1px solid #c29a60;border-radius:18px;background:linear-gradient(145deg,#284737,#13291f 85%);color:var(--cream);text-align:center;box-shadow:0 16px 48px #050805a3;overscroll-behavior:contain}
+dialog::backdrop{background:#070f0ac7;backdrop-filter:blur(4px)}
+.ribbon{height:10px;background:repeating-linear-gradient(117deg,#8b3132 0 17px,#fce7c0 17px 32px,#bf924e 32px 46px,#2d5541 46px 62px)}
+#close{position:absolute;top:18px;right:10px;background:#ffedc008;border-radius:100%;height:36px;width:36px;color:var(--gold);border:1px solid #d0ac6a91;font:26px/1 Arial}
+#close:hover{background:#ffedc022}
+.letter{padding:12px clamp(15px,4vw,25px) 21px}
+.kicker{display:flex;align-items:center;justify-content:center;gap:10px;min-height:33px;font:600 11px/1.4 Arial,sans-serif;letter-spacing:.16em;color:#f4d9a5}
+.kicker .note{width:40px;height:28px}
+h2{margin:6px 0 18px;font-size:clamp(22px,4.3vw,29px);line-height:1.13}
+#task{font:normal clamp(16px,2.65vw,18px)/1.45 Georgia,serif;margin:0;text-align:left}
+.reminder{margin:20px 0 12px;font:13px/1.4 Arial,sans-serif;color:#e0d9bf;text-wrap:balance}
+#done{width:100%;border-radius:50px;background:linear-gradient(#a74942,#85302f);border:1px solid #bb624d;min-height:44px;font:17px Georgia}
+#done:hover{filter:brightness(1.12)}
+@media(max-width:440px){#notes{gap:7px}main{padding-inline:14px}.ticket{border-radius:42px 42px 9px 9px}.note{width:84%}header p{max-width:310px}body.solo{padding:5px}}
+@media(max-height:510px){main{padding-block:12px}header p{margin:3px auto 9px}h1{margin:2px 0}#notes{margin-bottom:7px}}
+@media(prefers-reduced-motion:reduce){.note{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+<linearGradient id="paper" x1="0" y1="0" x2="0.3" y2="1"><stop stop-color="#fff2c9"/><stop offset=".4" stop-color="#eed2a0"/><stop offset=".83" stop-color="#dfb577"/><stop offset="1" stop-color="#b57841"/></linearGradient>
+<linearGradient id="flap" x1=".2" y1=".1" x2=".55" y2=".9"><stop stop-color="#d4a669"/><stop offset=".16" stop-color="#fff2ce"/><stop offset=".73" stop-color="#fae1ac"/><stop offset="1" stop-color="#e1bb7d"/></linearGradient>
+<radialGradient id="wax" cx=".32" cy=".18" r=".84"><stop stop-color="#fff" stop-opacity=".5"/><stop offset=".4" stop-color="#fff" stop-opacity=".04"/><stop offset=".72" stop-color="#210800" stop-opacity=".25"/><stop offset="1" stop-color="#290700" stop-opacity=".62"/></radialGradient>
+<symbol id="fold" viewBox="0 0 100 70">
+<path fill="#97603c" d="M7 12L92 9L95 57L9 62Z"/>
+<path fill="url(#paper)" stroke="#a97543" d="M6 10L94 8L94 54L10 59Z"/>
+<path fill="none" stroke="#fff6d3" stroke-width="1.5" d="M10 56L93 52"/>
+<path fill="#b7824a" d="M7 10L94 8L75 35L27 41L8 24Z"/>
+<path fill="url(#flap)" stroke="#b88b53" d="M6 10Q23 8 48 9L94 8L85 28L74 33L22 36L10 30Z"/>
+<path stroke="#fff6dd" stroke-width="1.3" fill="none" d="M9 12L90 10M12 30L22 35L73 32"/>
+<path fill="none" stroke="#98613b" stroke-linecap="round" stroke-width="1.2" opacity=".68" d="M17 18q9 -4 3 0t9 -2l-3 3l11 -3M18 23l14 -2m35 -5l14 -1M65 19l14 -1M21 46l14 -1M67 43l10 -1"/>
+<path fill="none" stroke="#9a6334" stroke-width="3" d="M42 9L47 34L45 57M53 9L50 34L55 56"/>
+<path fill="none" stroke="#fbe1a0" stroke-width="1.5" d="M41 9L46 34L44 57M52 9L49 34L54 56"/>
+<path fill="none" stroke="currentColor" stroke-width="2.5" d="M48 31Q29 6 28 21Q28 30 49 32Q67 12 69 20Q72 27 49 33Q38 37 30 54M48 32Q64 32 68 51"/>
+<path fill="#471e0d" opacity=".4" d="M34 38a15 13 0 1 0 30 -2a15 13 0 1 0 -30 2"/>
+<path id="seal" fill="currentColor" stroke="#5c291d" stroke-width="1" d="M36 27Q38 20 47 20Q52 18 59 23Q66 25 64 33Q67 40 59 44Q53 51 46 47Q38 48 36 42Q30 39 34 33Z"/>
+<use href="#seal" fill="url(#wax)" style="opacity:.01"/>
+<circle cx="49" cy="34" r="14" fill="url(#wax)"/>
+<circle cx="49" cy="34" r="10.8" fill="none" stroke="#3e130f" stroke-width="1.8" opacity=".65"/>
+<circle cx="49" cy="33" r="10" stroke="#ffd387" opacity=".62" fill="none"/>
+</symbol>
+</defs></svg>
+<main>
+<header><div class="rule" aria-hidden="true">✦</div><h1>Шапка Артура</h1><p>Бросьте 1d20 на форуме и разверните записку с выпавшим номером.</p></header>
+<div id="notes" role="group" aria-label="Двадцать фантов"></div>
+<div class="rule" aria-hidden="true">✦</div>
+</main>
+<dialog id="letter" aria-labelledby="name" aria-describedby="task">
+<div class="ribbon"></div>
+<button id="close" aria-label="Закрыть записку">×</button>
+<div class="letter">
+<div class="kicker"><span id="number"></span><span id="mini"></span></div>
+<h2 id="name"></h2><p id="task"></p>
+<p class="reminder">Исполните фант до конца пятого круга.</p>
+<button id="done" autofocus>Свернуть записку</button>
+</div>
+</dialog>
+<script>
+if(self===top)document.body.classList.add('solo');
+const cards=[["Дело государственной важности.", "Отведите кого-нибудь в сторонку и шёпотом попросите помочь выяснить, кто отрезал у рулета оба краешка."], ["Семейная реликвия.", "Вручите гостю обыкновенную вещицу и расскажите, как она уже трижды спасала ваш род от вымирания."], ["Свидетель.", "Начните разговор словами «Если Молли спросит, мы с вами всё это время были на кухне». Объясните, зачем вам алиби."], ["По заявкам слушателей.", "Посвятите кому-нибудь из гостей два сочинённых на ходу куплета или хотя бы две строчки."], ["Проверено на магглах.", "Объясните Артуру назначение любой маггловской вещи. Одну подробность безбожно переврите."], ["Срочная сова.", "Передайте через стол записку тому, кто сидит дальше всех от вас. Приведите в посте её текст."], ["Не поминайте лихом.", "Произнесите трогательную прощальную речь в честь последней картофелины, пряника или кусочка пирога."], ["Рождественская амнистия.", "Сознайтесь в мелкой шалости, за которую в детстве досталось кому-то другому."], ["Семейное сходство.", "Найдите у себя с малознакомым гостем общую черту и на этом основании объявите его дальним родственником."], ["На правах хозяина.", "Возьмите на себя одну заботу Молли и предложите ей хотя бы пять минут посидеть."], ["Светская хроника.", "Сообщите о пустяке, случившемся в Норе, так, будто ведёте экстренный выпуск новостей по волшебному радио."], ["Первый танец.", "Пригласите на танец того, с кем ещё ни разу не танцевали. В случае отказа вас с нетерпением ждёт швабра."], ["Тайный доброжелатель.", "Сделайте для гостя что-нибудь приятное и постарайтесь, чтобы он не узнал, чья это затея."], ["Примета верная.", "Предскажите кому-нибудь будущее по крошкам на тарелке, узору на свитере или содержимому кармана."], ["Знакомые всё лица.", "Представьте одного гостя другому и непременно упомяните хотя бы одну совершенно вымышленную заслугу каждого."], ["Маленькое признание.", "Скажите кому-нибудь то хорошее, что давно о нём думаете, но при встрече обычно оставляете при себе."], ["Обмен опытом.", "Научите гостя одному семейному рождественскому обычаю. Если у вас такого нет, самое время его завести."], ["Улики налицо.", "Найдите в доме след чьей-нибудь проделки и предложите совершенно невероятную версию случившегося."], ["Не по адресу.", "Обратитесь к неодушевлённому предмету с искренними извинениями. Окружающим должно стать ясно, за что именно."], ["Договорились!", "Пригласите одного из гостей на встречу после праздников. Назовите место и придумайте занятие для вас двоих."]];
+const $=key=>document.getElementById(key),dialog=$('letter');
+const turns=[-12,6,-3,11,-7,7,-9,12,-6,5,-5,9,-12,4,-9,10,-6,5,-9,9];
+const colors=['#af2926','#22705a','#904050','#b4741d','#40537c'];
+const stamps=['✦','✶','★','✧','❄'];
+for(const [i,[title,text]] of cards.entries()){
+ const n=String(i+1).padStart(2,'0'),k=(i*3+Math.floor(i/5))%5;
+ const b=document.createElement('button');b.className='ticket';b.type='button';
+ b.setAttribute('aria-label','Открыть фант № '+n);b.setAttribute('aria-haspopup','dialog');
+ b.style.setProperty('--tilt',turns[i]+'deg');
+ b.innerHTML='<svg class="note" viewBox="0 0 100 70" aria-hidden="true" style="color:'+colors[k]+'"><use href="#fold"/><text x="49" y="39" font-size="15" fill="#ffe4a3" text-anchor="middle">'+stamps[k]+'</text></svg><b>'+n+'</b>';
+ b.onclick=()=>{
+  $('number').textContent='Фант № '+n;
+  $('mini').replaceChildren(b.firstChild.cloneNode(true));
+  $('name').textContent=title.replace(/\.$/,'');$('task').textContent=text;
+  dialog.showModal()
+ };
+ $('notes').append(b)
+}
+$('close').onclick=$('done').onclick=()=>dialog.close();
+dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
+</script></body></html>
