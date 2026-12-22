@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+l/NhdakoxyVzMAZPxYvgaHJz0/cp8aJCmoNeZEzdvw='; style-src 'unsafe-inline'; img-src 'self' https:; connect-src 'self' https://api.github.com; form-action 'none'; object-src 'none'; base-uri 'none'">
 <title>Рождество в Норе · Общий стол</title>
 <style>
 *{box-sizing:border-box}
@@ -66,6 +68,10 @@ dialog a,.ghlink{display:inline-block;background:#244339;color:#fff4db;padding:9
 #panel p{margin:10px 0}#panel .row{flex-wrap:wrap}#msg{margin-top:8px;white-space:pre-line;overflow-wrap:anywhere}#heading{overflow-wrap:anywhere}#heading,#around{line-height:1.3}
 footer .row{flex-wrap:wrap;justify-content:center}#notice{max-width:460px}#hint{flex:1 1 315px}#gmbar small{line-height:1.35}
 #gmbar .ghlink{font-size:13px;border:1px solid #c4a87663}
+#access{width:min(465px,94vw);padding:22px 24px}#access h2{margin-bottom:8px}#access p{margin:7px 0 12px}#access small{display:block;line-height:1.4;color:#725639;margin:0 0 10px}#access input[type=checkbox]{margin:0;width:17px;min-height:17px;accent-color:#244339}#access label{display:block}#access .keep{display:flex;align-items:center;gap:9px;margin:2px 0 10px}
+#access .row{flex-wrap:wrap;gap:8px;margin-top:10px}#access .quiet{padding:6px 10px;background:transparent;color:#57391d;border-color:#ab845d}#access .quiet:hover{background:#e5d3b5}#access #dismiss{float:right;padding:0 9px;min-height:30px;font-size:20px}#authError{color:#8d3314}#access input[type=password]{font-size:16px}#access a{margin:0 0 8px}#access ol{padding-left:22px;margin:6px 0 11px}
+#gmbar{gap:7px}#gmbar button{padding:8px 10px;min-height:35px}#gmbar #publish{font-size:14px;padding-inline:17px}#saved{line-height:1.4}#gmbar .ghlink{margin:0;padding:7px 9px}#gmbar[aria-busy=true]{opacity:.8}#notice{overflow-wrap:anywhere}
+@media(max-width:660px){#gmbar{padding:9px;justify-content:center}#gmbar small{flex-basis:100%;text-align:center;order:1}#gmbar button,#gmbar .ghlink{font-size:12px;padding:6px 8px}#gmbar b{font-size:17px}}
 </style></head>
 <body><main id="app">
 <header><div class="title">
@@ -77,23 +83,47 @@ footer .row{flex-wrap:wrap;justify-content:center}#notice{max-width:460px}#hint{
 <button id="full" title="На весь экран" aria-label="На весь экран"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg></button>
 <button class="accent" id="extend">＋ Удлинить стол</button></div></header>
 <div id="view" tabindex="0" role="region" aria-label="Рассадка гостей. Масштаб меняется плюсом и минусом, карта двигается стрелками."><div id="world"><div class="board" id="board"></div><div id="places"></div></div></div>
-<section hidden id="gmbar"><b>Мастерская ГМ</b><small id="saved"></small><button id="batch">Вставить заявки</button><button id="discard">Сбросить черновик</button><button class="accent" id="publish">Перенести в GitHub</button><a class="ghlink" href="./" target="_blank" rel="noopener">Как видят игроки ↗</a></section>
+<section hidden id="gmbar"><b>Мастерская ГМ</b><small id="saved"></small><button id="batch">Вставить заявки</button><button id="discard">Сбросить черновик</button><button id="account">Подключить GitHub</button><button class="accent" id="publish">Сохранить</button><a class="ghlink" href="./" target="_blank" rel="noopener">Как видят игроки ↗</a></section>
 <footer><div id="hint"></div><div class="row"><output id="notice"></output><button hidden id="refresh">Обновить</button><button hidden id="reset">Очистить пробные места</button></div></footer></main>
 <dialog id="dlg"><button id="close" aria-label="Закрыть">×</button><h2 id="heading"></h2><p id="around"></p>
 <form id="book"><label>Имя персонажа<input id="name" required maxlength="54" placeholder="Имя и фамилия" autocomplete="off"></label><label>Аватар по желанию<input id="image" type="url" maxlength="2000" placeholder="https://…"></label><button class="accent" id="submit">Занять место</button></form>
 <button id="zoomHere">Показать место крупнее</button><div class="group" id="manage"><button id="move">Пересесть</button><button id="del">Освободить место</button></div>
 <section id="panel" hidden>
 <p id="guide"></p><textarea id="lines" rows="5" aria-label="Заявки и список гостей" spellcheck="false"></textarea>
-<div class="row"><button id="action">Скопировать</button><a id="github" href="https://github.com/EgorGlukhikh/burrow-christmas/edit/main/seats.txt" target="_blank" rel="noopener" hidden>Открыть GitHub ↗</a></div>
+<div class="row"><button id="action">Скопировать</button></div>
 <p id="after"></p></section>
 <div id="msg" role="alert"></div></dialog>
+<dialog id="access" aria-labelledby="accessTitle">
+<button type="button" id="dismiss" aria-label="Закрыть окно доступа">×</button>
+<h2 id="accessTitle">Подключить GitHub</h2>
+<small>EgorGlukhikh / burrow-christmas · main</small>
+<form id="authForm" autocomplete="off">
+<div id="setup">
+<p>Создайте ключ на 30 дней для одного репозитория. Выберите <b>Only select repositories</b> → <b>burrow-christmas</b> и проверьте право <b>Contents → Read and write</b>.</p>
+<a href="https://github.com/settings/personal-access-tokens/new?name=Burrow+Christmas+GM&amp;target_name=EgorGlukhikh&amp;expires_in=30&amp;contents=write" rel="noopener noreferrer" target="_blank">Создать ключ на GitHub ↗</a>
+<label>Ключ GitHub для Норы<input type="password" autocomplete="off" spellcheck="false" id="tokenInput" placeholder="github_pat_…" maxlength="500"></label>
+<small>Ключ позволяет менять файлы всего выбранного репозитория. Мастерская записывает только seats.txt. Не отправляйте ключ в чат или на форум.</small>
+<label class="keep"><input type="checkbox" id="keep">Запомнить на этом устройстве под паролем</label>
+</div>
+<div id="unlock" hidden><p>Введите пароль для сохранённого ключа на этом устройстве.</p></div>
+<div id="passBox" hidden><label><span id="passText">Придумайте пароль для мастерской</span><input type="password" id="phrase" minlength="12" maxlength="256" autocomplete="off"></label>
+<small id="passInfo">От 12 символов. Выберите отдельный пароль. При утере понадобится новый ключ.</small></div>
+<small id="memory">Без запоминания доступ действует до перезагрузки или закрытия вкладки.</small>
+<div class="row"><button id="connect" class="accent">Подключить</button><button type="button" id="replaceKey" class="quiet" hidden>Другой ключ</button></div>
+</form>
+<div id="connected" hidden>
+<p>Подключён аккаунт <b>EgorGlukhikh</b>. Команда «Сохранить» опубликует весь список гостей. Его история на GitHub открыта.</p>
+<button type="button" id="disconnect">Выйти из мастерской</button>
+</div>
+<div class="row"><button type="button" id="forget" class="quiet" hidden>Удалить ключ с устройства</button></div>
+<div role="alert" id="authError"></div></dialog>
 <script type="module">
 const $=s=>document.getElementById(s), demo=location.protocol==='file:'||location.protocol==='about:'||new URLSearchParams(location.search).get('demo')==='1';
 let seats={},extra=0,selected=0,moving=0,editing=null,ready=false,uid='local',master=false,commit;
-const gm=!demo&&new URLSearchParams(location.search).get('gm')==='1';
+const gm=!demo&&window.self===window.top&&new URLSearchParams(location.search).get('gm')==='1';
 const guest=!demo&&!gm;
 const draftKey='burrow-gm-draft-1';
-let base='',conflict=false,stored=true,sequence=0,active=false;
+let base='',conflict=false,stored=true,active=false,clearing=false;
 
 const owned=x=>x&&(master||x.owner===uid),label=n=>seats[n]?.name||'свободно';
 const V=$('view'),W=$('world'),P=$('places'),B=$('board');
@@ -225,7 +255,7 @@ function draw(){
  $('total').textContent=total+' '+root;$('extend').disabled=!ready;
  $('hint').textContent=moving?'Куда пересадить гостя? Выберите стул или удлините стол.':(innerWidth<650?'Разведите пальцы для приближения. Перетащите карту одним пальцем.':'Нажмите на номер, чтобы сесть. Масштаб меняется колёсиком мыши.');
  if(moving){let cancel=node('button','','Отмена');cancel.onclick=()=>{moving=0;draw()};$('hint').append(cancel)}
- if(!moving&&!demo)$('hint').textContent=gm?'Выберите стул или вставьте заявки. Публикация доступна владельцу на GitHub.':'Выберите стул и отправьте заявку под постом регистрации. Место отметит ГМ.';
+ if(!moving&&!demo)$('hint').textContent=gm?'Выберите стул или вставьте заявки. «Сохранить» обновит общую карту через GitHub.':'Выберите стул и отправьте заявку под постом регистрации. Место отметит ГМ.';
  if(gm){
    const dirty=pack(seats)!==base;
    $('saved').textContent=conflict?'Список на GitHub изменился. Сверьте черновик.':!ready?'Проверяем список…':dirty?(stored?'Черновик в этом браузере. Игроки пока его не видят.':'Черновик только в этой вкладке. Скопируйте его до закрытия.'):'Нет неопубликованных изменений';
@@ -249,7 +279,7 @@ for(const key of ['fit','plus','minus','extend']){
  },{passive:false})
 }
 function openSeat(n){
- if(busy)return;
+ if(busy||active)return;
  $('zoomHere').hidden=false;$('zoomHere').onclick=()=>{$('dlg').close();focusOn(n)};selected=n;editing=seats[n];const c=editing;
  $('panel').hidden=true;$('book').hidden=!!c;$('manage').hidden=!owned(c);
  $('msg').textContent='';$('heading').textContent='№ '+n+' · '+(c?.name||'Свободно');
@@ -314,10 +344,11 @@ function panel(title,guide,content,after,mode){
  $('guide').textContent=guide;$('after').textContent=after;
  const l=$('lines'),a=$('action');l.value=content;l.readOnly=mode!=='batch';l.rows=mode==='guest'?3:7;
  l.placeholder='№ 7 — Имя Фамилия\n№ 8 — Имя Фамилия | https://…';
- $('github').hidden=mode!=='publish';
+ 
  a.textContent=mode==='batch'?'Добавить в черновик':mode==='guest'?'Скопировать заявку':'Скопировать список';
  a.onclick=async()=>{
   if(mode==='batch'){
+   if(!master||!gm||active||conflict)return;
    try{
     const rows=parse(l.value,seats);
     if(Object.keys(rows).length===Object.keys(seats).length)throw Error('Вставьте хотя бы одну заявку.');
@@ -337,7 +368,10 @@ function showRequest(n,name,image){
 }
 function saveDraft(){
  try{
-  if(pack(seats)===base&&!conflict)localStorage.removeItem(draftKey);
+  if(pack(seats)===base&&!conflict){
+   const old=JSON.parse(localStorage.getItem(draftKey)||'null');
+   if(!old||old.body===base||old.base===base||clearing)localStorage.removeItem(draftKey);
+  }
   else localStorage.setItem(draftKey,JSON.stringify({base,body:pack(seats)}));
   stored=true
  }catch{stored=false}
@@ -352,11 +386,16 @@ if(demo){
  $('reset').hidden=false;$('reset').onclick=()=>{start();save();draw();fit()};
  $('notice').textContent='Локальная репетиция';ready=true;draw()
 }else{
- master=gm;
- $('refresh').hidden=false;$('gmbar').hidden=!gm;
+ master=false;
+ $('refresh').hidden=false;$('gmbar').hidden=true;if(gm)$('app').hidden=true;
  if(gm)document.title='Мастерская ГМ · Рождество в Норе';
  function notice(t,bad=false){$('notice').textContent=t;$('notice').className=bad?'bad':''}
  async function getRows(fresh=false){
+  if(fresh&&token){
+   const file=await github(endpoint+'?ref=main',token);
+   if(file.encoding!=='base64'||!file.content)throw Error('Некорректный список на GitHub.');
+   return parse(dec.decode(bytes(file.content)))
+  }
   let url=fresh?'https://api.github.com/repos/EgorGlukhikh/burrow-christmas/contents/seats.txt?ref=main':'./seats.txt?v='+Math.floor(Date.now()/30000);
   let res=await fetch(url,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(12000),headers:fresh?{Accept:'application/vnd.github.raw+json'}:{}});
   if(!res.ok)throw Error('Не удалось загрузить список. Повторите позже.');
@@ -369,13 +408,13 @@ if(demo){
   if(!data.trim())throw Error('Пустой файл. Проверьте список на GitHub.');
   return parse(data);
  }
- async function refresh(reset=false,forPublish=false){
-  if(active)return;
-  active=true;$('refresh').disabled=true;notice('Сверяем список…');
+ async function refresh(reset=false){
+  if(active||(gm&&!master))return;
+  lock(true);notice('Сверяем список…');
   try{
    let next,fallback=false;
    try{next=await getRows(gm)}catch(err){
-    if(!gm||ready||forPublish)throw err;
+    if(!gm||ready||err.status===401)throw err;
     next=await getRows(false);fallback=true
    }
    const body=pack(next);
@@ -388,35 +427,168 @@ if(demo){
     if(reset||pack(seats)===body||pack(seats)===base){
      base=body;seats=next;conflict=false
     }else conflict=base!==body;
-    saveDraft()
-   }else seats=next;
+    clearing=reset;saveDraft();clearing=false
+   }else if(ready&&pack(seats)===body){notice('Общая карта');return true}else seats=next;
    ready=true;moving=0;
    notice(conflict?'Есть более новая версия':gm?(fallback?'Копия GitHub Pages':'Сверено с GitHub'):'Общая карта',conflict);draw();
    return true
   }catch(e){
    notice(ready?'Не удалось обновить. Показан прежний список.':'Список недоступен. Нажмите «Обновить».',true);
    if(!ready)draw();
-   if(forPublish)notice('Сверить с GitHub не удалось. Сохраните копию черновика.',true);
+
    return false
-  }finally{active=false;$('refresh').disabled=false}
+  }finally{lock(false)}
  }
  $('refresh').onclick=()=>refresh();
  $('discard').onclick=()=>{if(confirm('Заменить местный черновик списком с GitHub? Это не изменит общую карту.'))refresh(true)};
  $('batch').onclick=()=>panel('Заявки с форума','Одна заявка на строку. Ссылка на аватар после вертикальной черты необязательна.','','Проверьте имена и номера перед публикацией.','batch');
+ const endpoint='https://api.github.com/repos/EgorGlukhikh/burrow-christmas/contents/seats.txt';
+ const vaultKey='burrow-gm-vault-v1',ownerId=220740609;
+ let token='',pending=false,authMode='',epoch=0;
+ const enc=new TextEncoder(),dec=new TextDecoder();
+ function b64(bytes){
+  let binary='';
+  for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
+  return btoa(binary)
+ }
+ const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+ const vault=()=>{try{return JSON.parse(localStorage.getItem(vaultKey))}catch{return null}};
+ async function keyFor(phrase,salt){
+  const material=await crypto.subtle.importKey('raw',enc.encode(phrase),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},material,
+   {name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+ }
+ async function seal(value,phrase){
+  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  const encrypted=await crypto.subtle.encrypt({name:'AES-GCM',iv},await keyFor(phrase,salt),enc.encode(value));
+  localStorage.setItem(vaultKey,JSON.stringify({salt:b64(salt),iv:b64(iv),data:b64(new Uint8Array(encrypted))}))
+ }
+ async function unseal(phrase){
+  try{
+   const v=vault();
+   return dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(v.iv)},await keyFor(phrase,bytes(v.salt)),bytes(v.data)))
+  }catch{throw Error('Не удалось открыть ключ. Проверьте пароль или подключите новый ключ.')}
+ }
+ function lock(value){
+  active=value;$('refresh').disabled=value;
+  if(!gm)return;
+  $('gmbar').setAttribute('aria-busy',String(value));$('account').disabled=value;
+  $('discard').disabled=value||!ready||(pack(seats)===base&&!conflict);
+  $('batch').disabled=value||!ready||conflict;
+  $('publish').disabled=value||!ready||!master;
+ }
+ async function github(path,secret,payload){
+  let res;
+  try{
+   res=await fetch(path,{credentials:'omit',redirect:'error',cache:'no-store',referrerPolicy:'no-referrer',
+    method:payload?'PUT':'GET',signal:AbortSignal.timeout(18000),
+    headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+secret,...(payload?{'Content-Type':'application/json'}:{})},
+    body:payload?JSON.stringify(payload):undefined});
+  }catch{throw Error('Нет ответа GitHub. Проверьте связь и повторите попытку.')}
+  if(!res.ok){
+   const msg={401:'Ключ недействителен или истёк. Подключите новый ключ.',403:'GitHub отклонил запрос. Проверьте срок ключа и право Contents → Read and write для Норы.',404:'Проверьте доступ к burrow-christmas и наличие seats.txt.',409:'Список изменился во время сохранения. Нажмите «Обновить».',422:'GitHub отклонил изменение. Сверьте список и права записи.'};
+   const err=Error(msg[res.status]||'Ошибка GitHub ('+res.status+'). Попробуйте позже.');err.status=res.status;throw err
+  }
+  return res.json()
+ }
+ async function verify(value){
+  const account=await github('https://api.github.com/user',value);
+  if(account.id!==ownerId||account.login!=='EgorGlukhikh')throw Error('У этого аккаунта нет доступа к мастерской Норы.')
+ }
+ function passOptions(){
+  const use=authMode==='unlock'||$('keep').checked;
+  $('passBox').hidden=!use;$('phrase').disabled=!use;$('phrase').required=use;
+  $('passText').textContent=authMode==='unlock'?'Пароль мастерской':'Придумайте пароль для мастерской';
+  $('memory').hidden=use;$('passInfo').hidden=authMode==='unlock'
+ }
+ function showAccess(mode){
+  authMode=mode|| (token?'connected':vault()?'unlock':'setup');
+  $('authError').textContent='';$('authForm').reset();
+  $('authForm').hidden=authMode==='connected';$('connected').hidden=!$('authForm').hidden;
+  $('setup').hidden=authMode!=='setup';$('unlock').hidden=$('replaceKey').hidden=authMode!=='unlock';
+  $('forget').hidden=!vault();$('tokenInput').required=authMode==='setup';$('tokenInput').disabled=authMode!=='setup';
+  $('accessTitle').textContent=token?'Доступ ГМ':'Вход ГМ · Нора';
+  $('connect').textContent='Войти в мастерскую';
+  passOptions();
+  if(!$('access').open)$('access').showModal();
+  if(authMode!=='connected')$(authMode==='unlock'?'phrase':'tokenInput').focus()
+ }
+ function leave(){
+  token='';master=false;epoch++;$('app').hidden=true;$('access').close();
+  location.replace(location.pathname)
+ }
+ function clearFields(){$('tokenInput').value='';$('phrase').value=''}
+ $('account').onclick=()=>showAccess();
+ $('keep').onchange=passOptions;
+ $('replaceKey').onclick=()=>showAccess('setup');
+ $('disconnect').onclick=leave;
+ $('dismiss').onclick=()=>{if(!pending){if(master)$('access').close();else leave()}};
+ $('access').oncancel=e=>{e.preventDefault();$('dismiss').click()};
+ $('access').onclose=clearFields;
+ $('forget').onclick=()=>{
+  if(pending||!confirm('Удалить сохранённый ключ из этого браузера и выйти? Черновик останется. Сам ключ можно отозвать на GitHub.'))return;
+  try{localStorage.removeItem(vaultKey);leave()}catch{$('authError').textContent='Браузер не разрешил удалить ключ.'}
+ };
+ $('authForm').onsubmit=async e=>{
+  e.preventDefault();
+  if(!gm||pending||master)return;
+  const stamp=epoch;
+  pending=true;$('authError').textContent='Проверяем доступ…';
+  for(const k of ['connect','dismiss','replaceKey','forget','keep'])$(k).disabled=true;
+  try{
+   const password=$('phrase').value,remember=$('keep').checked;
+   const value=authMode==='unlock'?await unseal(password):$('tokenInput').value.trim();
+   if(!/^github_pat_[A-Za-z0-9_]+$/.test(value))throw Error('Нужен fine-grained ключ GitHub для одного репозитория.');
+   await verify(value);
+   if(stamp!==epoch)return;
+   if(remember&&authMode==='setup'){
+    try{await seal(value,password)}catch{throw Error('Сохранить ключ не удалось. Снимите отметку запоминания и войдите на одну сессию.')}
+   }else if(authMode==='setup'&&vault()){try{localStorage.removeItem(vaultKey)}catch{}}
+   if(stamp!==epoch)return;
+   token=value;master=true;clearFields();$('access').close();
+   $('account').textContent='ГМ · EgorGlukhikh';$('gmbar').hidden=false;$('app').hidden=false;
+   draw();await refresh()
+  }catch(err){$('authError').textContent=err.message;$('phrase').value=''}
+  finally{pending=false;for(const k of ['connect','dismiss','replaceKey','forget','keep'])$(k).disabled=false}
+ };
+ if(gm)window.addEventListener('pagehide',()=>{epoch++;token='';master=false;clearFields();$('app').hidden=true});
+ if(gm)window.addEventListener('pageshow',event=>{if(event.persisted)location.reload()});
  $('publish').onclick=async()=>{
-  if(active)return;
-  const ok=await refresh(false,true);
-  if(!ok||conflict){panel('Сохраните черновик',conflict?'На GitHub другая версия. Скопируйте черновик в отдельный документ, сбросьте его и перенесите только новые заявки.':'Нет связи с GitHub. Сохраните список и повторите попытку позже.',pack(seats),'Общая карта не изменилась.','copy');return}
-  if(base===pack(seats)){notice('Список совпадает с GitHub');return}
-  panel('Опубликовать рассадку','1. Скопируйте весь список. 2. Откройте GitHub под EgorGlukhikh и замените весь текст файла seats.txt (Ctrl+A, затем Ctrl+V).',pack(seats),'3. Нажмите Commit changes… и подтвердите в main. Затем вернитесь и нажмите «Обновить». Гости увидят изменения после сборки GitHub Pages. Список и история изменений публичны.','publish')
+  if(!gm||!token||!master||active||!ready)return;
+  const body=pack(seats);
+  if(body===base&&!conflict){notice('Нет изменений для сохранения');return}
+  lock(true);$('publish').textContent='Сохраняем…';notice('Проверяем версию на GitHub…');
+  try{
+   await verify(token);
+   const file=await github(endpoint+'?ref=main',token);
+   if(!file.sha||file.encoding!=='base64'||!file.content)throw Error('Не удалось сверить список. Запись отменена.');
+   const current=pack(parse(dec.decode(bytes(file.content))));
+   if(current!==body&&current!==base){
+    conflict=true;saveDraft();draw();
+    panel('На GitHub есть изменения','Список на GitHub изменился. Ваш черновик остался здесь. Сохраните его копию перед сбросом.',body,'После сброса черновика перенесите только новые заявки.','copy');notice('Конфликт версий',true);return
+   }
+   if(current!==body){
+    notice('Сохраняем в GitHub…');
+    const author={name:'EgorGlukhikh',email:ownerId+'+EgorGlukhikh@users.noreply.github.com'};
+    const result=await github(endpoint,token,{message:'Обновить рассадку гостей Норы',content:b64(enc.encode(body)),sha:file.sha,branch:'main',author,committer:author});
+    if(!result.commit?.sha||!result.content?.sha)throw Error('GitHub не подтвердил запись. Нажмите «Обновить».')
+   }
+   base=body;conflict=false;moving=0;saveDraft();draw();notice('Сохранено на GitHub. Карта обновится автоматически.');
+  }catch(err){
+   if(err.status===401){token='';master=false;ready=false;$('gmbar').hidden=true;$('app').hidden=true;showAccess('setup');$('authError').textContent=err.message}
+   else notice(err.message+(stored?' Черновик сохранён в мастерской.':' Не закрывайте вкладку.'),true)
+  }finally{lock(false);$('publish').textContent='Сохранить'}
  };
  commit=async(f,t,c)=>{
-  if(active||conflict)throw Error('Сначала сверьте список с GitHub.');
+  if(!gm||!master||active||conflict)throw Error('Сначала сверьте список с GitHub.');
   check(seats,f,t,c);if(f)delete seats[f];if(t)seats[t]=c;saveDraft();
   notice('Изменения в черновике')
  };
- draw();await refresh();
- if(guest)setInterval(()=>{if(!document.hidden&&!$('dlg').open&&!pointers.size&&!active)refresh()},90000);
+ if(gm){showAccess()}else{$('access').remove();draw();await refresh()}
+ if(guest){
+  const sync=()=>{if(!document.hidden&&!$('dlg').open&&!pointers.size&&!active)refresh()};
+  setInterval(sync,45000);document.addEventListener('visibilitychange',sync)
+ }
 
 }
 </script></html>
