@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Рождество в Норе · Общий стол</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ebc17b;--text:#ffefd0;--rule:#98724470}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;color:var(--text);background:#130f0a;font:14px/1.4 Arial,sans-serif}
+main{width:100%;max-width:2400px;background:#201812;border:1px solid #806241;border-radius:12px;overflow:hidden;box-shadow:0 15px 50px #0008}
+header,footer,.row,.cluster,.tools,.title,#hint{display:flex;align-items:center;gap:10px}
+header,footer{justify-content:space-between;padding:14px 20px;flex-wrap:wrap;background:linear-gradient(100deg,#1b332c,#142720);border-bottom:1px solid #aa864f}
+.title{gap:16px}.title b{font:normal clamp(22px,2vw,34px)/1.1 Georgia,serif;letter-spacing:-.5px}
+.holly{width:43px;height:43px;flex-shrink:0}
+#total{border-left:1px solid #cdb07760;padding-left:16px;color:#f1d19b;white-space:nowrap;font:16px Georgia}
+button,select,input{touch-action:manipulation;font:inherit;cursor:pointer;color:inherit;background:#ffffff08;border:1px solid #c4a87663;border-radius:7px;padding:9px 13px;min-height:39px}
+button:hover,select:hover,button:focus-visible,select:focus-visible{background:#ffffff19;outline:1px solid #d3a464}
+button:disabled{opacity:.45;cursor:default}
+button.accent{background:#eac68e;color:#2b2015;border-color:#edcc95;font-weight:bold}
+button.accent:hover{background:#ffe3aa}
+select{width:162px;background:#13261f}#who option{background:#142720}
+.cluster{gap:0;background:#090f0c44;border:1px solid #c4a87663;border-radius:7px;overflow:hidden}
+.cluster button{border:none;background:transparent;font:21px/1 Arial;padding:6px 12px;border-radius:0;min-height:37px}
+.cluster button:hover{background:#ffffff18}
+#scale{width:56px;text-align:center;font-size:13px;color:#f5d79d;font-variant-numeric:tabular-nums}
+#full{display:grid;place-items:center;padding:8px}
+#view{position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;isolation:isolate;background:radial-gradient(ellipse at center,#4a2815,#130d09);outline:none}
+#view:focus-visible{box-shadow:inset 0 0 0 2px var(--gold)}
+#view.hold,#view.hold *{cursor:grabbing!important}
+#world{position:absolute;top:0;left:0;height:1024px;transform-origin:0 0;will-change:transform}
+.board,.wood,#places{position:absolute;inset:0;pointer-events:none}
+.wood{background-image:url(table.png);background-repeat:repeat-x;background-size:1536px 1024px;right:auto}
+.board{overflow:hidden}
+.board:after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,#10070378,#1509053b 20%,transparent 33%,transparent 65%,#140a0530 78%,#11070570);box-shadow:inset 0 0 55px #1b0904a8}
+.stool{pointer-events:auto;display:flex;align-items:center;flex-direction:column;position:absolute;transform:translateX(-50%);width:166px;padding:0;background:transparent;border:none;gap:8px;cursor:pointer}
+.stool.top{bottom:718px;flex-direction:column-reverse}.stool.bottom{top:695px}
+.stool:hover,.stool:focus-visible{outline:none;background:none;z-index:9}
+.disc{display:grid;place-items:center;flex-shrink:0;flex-grow:0;position:relative;width:108px;height:108px;overflow:hidden;border-radius:100%;box-shadow:0 0 0 5px #281609,0 7px 18px #130700b5;background:radial-gradient(circle at 40% 30%,#623618,#271508);border:4px solid #f3cd82;font:normal 42px Georgia;color:#ffebc0}
+.filled .disc{background:radial-gradient(circle at 45% 15%,#3e6150,#12392e)}
+.disc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.own .disc{box-shadow:0 0 0 7px #4dc38d,0 5px 18px #0009}
+.stool:hover .disc,.stool:focus-visible .disc,.focus .disc{box-shadow:0 0 0 7px #ffdfa4,0 0 46px #ffd479}
+.label{max-width:162px;min-width:100px;width:max-content;background:linear-gradient(#29190ff5,#160f0bf7);padding:7px 8px;border:1px solid #e4b7759e;border-radius:10px;box-shadow:0 3px 9px #120800b5;color:#fff1d8;font:bold 23px/1.1 Arial,sans-serif;overflow-wrap:anywhere;white-space:pre-line;text-align:center;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.own .label{background:#153f32;border-color:#91dbb0}
+#world.medium .label{font-size:27px;letter-spacing:-.6px}
+#world.tiny .label{display:none}
+#world.tiny .disc{height:137px;width:137px;font-size:54px}
+#world.tiny .top{bottom:702px}#world.tiny .bottom{top:685px}
+#hint{line-height:1.45;font-size:13px;color:#ead7b9}
+#hint svg{color:#d7ab64;flex-shrink:0}
+footer{border:0;border-top:1px solid #b68a51;background:#231912;padding:12px 19px}
+#notice{font-size:12px;color:#d0ae80}footer .row{margin-left:auto}footer button{font-size:13px;min-height:32px;padding:6px 10px}
+dialog{background:#f8edd9;color:#452b17;border:2px solid #ab7746;border-radius:14px;padding:22px;width:min(390px,93vw);box-shadow:0 12px 55px #160900aa;line-height:1.5}
+dialog::backdrop{background:#140a0570}dialog h2{font:normal 23px Georgia;margin:3px 28px 13px 0}
+dialog input{color:#362418;background:#fff9ef;border-color:#8c673c;width:100%;margin:3px 0 12px;cursor:auto}dialog button{background:#244339;color:#fff1dd}
+dialog button:hover{background:#3a5449}#close{float:right;min-height:30px;padding:0 8px;font-size:20px}
+#msg{color:#8d3314}#around{white-space:pre-line}#manage{display:flex;gap:9px;flex-wrap:wrap}
+.bad{color:#ffbb99!important}[hidden]{display:none!important}
+#zoomHere{margin:4px 0 10px}
+main:fullscreen{display:flex;flex-direction:column;justify-content:center;background:#120c08;max-width:none;border-radius:0}
+@media(max-width:1150px){header,footer{padding:10px 12px}.title,.tools{gap:8px}#total{font-size:14px;padding-left:9px}.holly{width:32px;height:32px}button,select{font-size:13px;padding:8px}#who{width:132px}#hint{font-size:12px}.cluster button{padding:6px 10px}}
+@media(max-width:910px){header{justify-content:center}.tools{flex-wrap:wrap;justify-content:center;width:100%}footer{justify-content:center;gap:6px}footer .row{margin:auto}#hint{justify-content:center}header{gap:8px}.title b{font-size:24px}.holly{height:29px}.tools{gap:6px}}
+@media(max-width:560px){.title b{font-size:21px}.title{gap:7px}#total{font-size:13px}header{padding:10px 4px}#who{width:145px}#extend{padding:7px 12px}#full{padding:8px}#hint svg{display:none}#hint{text-align:center}#view{background:#1a100a}#notice{font-size:11px}footer{padding:8px}#full{order:6}#extend{order:1}#who{order:0}.cluster{order:3}#fit{order:4}.line{order:2;flex-basis:100%;height:0;margin-top:-6px}}
+</style></head>
+<body><main id="app">
+<header><div class="title">
+<svg class="holly" viewBox="0 0 48 48" fill="none" stroke="#e4c17e" stroke-linejoin="round" stroke-width="1.45" aria-hidden="true"><path d="M21 29Q13 27 10 29Q10 20 4 17Q8 13 6 6Q14 10 18 6Q19 13 26 14Q22 20 25 23M22 25L11 12M27 23Q30 20 30 14Q36 17 44 10Q42 18 45 22Q38 24 37 31Q34 28 30 29M29 27L40 17M20 34Q14 41 11 42"/><g fill="#ab3e35"><circle cx="20" cy="30" r="4.7"/><circle cx="29" cy="30" r="4.7"/><circle cx="24.5" cy="37" r="4.7"/></g></svg>
+<b>Рождество в Норе</b><span id="total"></span></div>
+<div class="tools"><select id="who" aria-label="Найти гостя"></select><span class="line"></span>
+<div class="cluster"><button id="minus" title="Отдалить" aria-label="Отдалить">−</button><span id="scale">100%</span><button id="plus" title="Приблизить" aria-label="Приблизить">+</button></div>
+<button id="fit">Весь стол</button>
+<button id="full" title="На весь экран" aria-label="На весь экран"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg></button>
+<button class="accent" id="extend">＋ Удлинить стол</button></div></header>
+<div id="view" tabindex="0" role="region" aria-label="Рассадка гостей. Масштаб меняется плюсом и минусом, карта двигается стрелками."><div id="world"><div class="board" id="board"></div><div id="places"></div></div></div>
+<footer><div id="hint"></div><div class="row"><output id="notice"></output><button hidden id="master">Вход ГМ</button><button hidden id="reset">Очистить пробные места</button></div></footer></main>
+<dialog id="dlg"><button id="close" aria-label="Закрыть">×</button><h2 id="heading"></h2><p id="around"></p>
+<form id="book"><label>Имя персонажа<input id="name" required maxlength="54" placeholder="Имя и фамилия" autocomplete="off"></label><label>Аватар по желанию<input id="image" type="url" maxlength="2000" placeholder="https://…"></label><button class="accent" id="submit">Занять место</button></form>
+<button id="zoomHere">Показать место крупнее</button><div class="group" id="manage"><button id="move">Пересесть</button><button id="del">Освободить место</button></div>
+<form hidden id="login"><label>Почта ГМ<input id="mail" type="email" autocomplete="username" required></label><label>Пароль<input id="pass" type="password" autocomplete="current-password" required></label><button>Войти</button></form>
+<div id="msg" role="alert"></div></dialog>
+<script type="module">
+const $=s=>document.getElementById(s), demo=location.protocol==='file:'||location.protocol==='about:'||new URLSearchParams(location.search).get('demo')==='1';
+let seats={},extra=0,selected=0,moving=0,editing=null,ready=false,uid='local',master=false,commit,signin,logout;
+const owned=x=>x&&(master||x.owner===uid),label=n=>seats[n]?.name||'свободно';
+const V=$('view'),W=$('world'),P=$('places'),B=$('board');
+let width=0,height=1024,columns=0,unit=1,z=1,tx=0,ty=0,cap=6;
+const limit=(v,min,max)=>Math.min(max,Math.max(min,v));
+function node(t,c,s){const e=document.createElement(t);e.className=c;e.textContent=s;return e}
+function pan(){
+ let ratio=unit*z;
+ let dx=Math.max(0,(width*ratio-V.clientWidth)/2),dy=Math.max(0,(height*ratio-V.clientHeight)/2);
+ tx=limit(tx,-dx,dx);ty=limit(ty,-dy,dy);
+ W.style.transform='translate3d('+(V.clientWidth/2+tx)+'px,'+(V.clientHeight/2+ty)+'px,0) scale('+ratio+') translate(-50%,-50%)';
+ W.classList.toggle('tiny',ratio<.255);
+ W.classList.toggle('medium',ratio>=.255&&ratio<.38);
+ $('scale').textContent=Math.round(100*z)+'%';$('minus').disabled=z<=1.001;$('plus').disabled=z>=cap-.001;
+}
+function measure(){
+ if(!width)return;
+ const wide=V.clientWidth;
+ const available=Math.max(155,innerHeight-document.querySelector('header').offsetHeight-document.querySelector('footer').offsetHeight-3);
+ V.style.height=Math.round(document.fullscreenElement?available:Math.min(available,Math.max(Math.min(wide*.63,310),wide*height/width)))+'px';
+ const old=unit;unit=Math.min(wide/width,V.clientHeight/height);
+ cap=Math.max(4,1.6/unit);
+ if(old>0){tx*=unit/old;ty*=unit/old}pan()
+}
+function zoom(f,x=0,y=0){
+ const next=limit(z*f,1,cap);tx=x+(tx-x)*(next/z);ty=y+(ty-y)*(next/z);z=next;pan()
+}
+function clearFocus(){P.querySelectorAll('.focus').forEach(b=>b.classList.remove('focus'))}
+function fit(){z=1;tx=ty=0;clearFocus();measure()}
+function focusOn(n){
+ let b=$('s'+n);if(!b)return;clearFocus();b.classList.add('focus');
+ z=limit(Math.max(1.65,.68/unit),1,cap);
+ tx=(width/2-Number.parseFloat(b.style.left))*unit*z;
+ ty=(n%2?1:-1)*196*unit*z;pan()
+}
+$('fit').onclick=fit;$('plus').onclick=()=>zoom(1.35);$('minus').onclick=()=>zoom(1/1.35);
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('app').requestFullscreen()}catch{$('hint').textContent='Для полноэкранного режима откройте карту в отдельной вкладке.'}};
+if(!document.fullscreenEnabled)$('full').hidden=true;
+document.addEventListener('fullscreenchange',()=>{requestAnimationFrame(fit)});
+window.addEventListener('resize',measure);
+new ResizeObserver(()=>measure()).observe(document.querySelector('header'));
+const pointers=new Map();
+let moved=false,blockClick=false;
+function pos(e){const r=V.getBoundingClientRect();return {x:e.clientX-r.left-r.width/2,y:e.clientY-r.top-r.height/2}}
+function center(){
+ let [a,b]=pointers.values();if(!b)return {...a,d:0};
+ return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)}
+}
+V.addEventListener('wheel',e=>{e.preventDefault();let a=pos(e);zoom(Math.exp(-limit(e.deltaY*(e.deltaMode?15:1),-200,200)*.0025),a.x,a.y)},{passive:false});
+V.addEventListener('pointerdown',e=>{
+ if(e.button!==0||pointers.size>1)return;
+ if(!pointers.size){moved=false;blockClick=false}
+ const a=pos(e);pointers.set(e.pointerId,{...a,first:a});
+ if(pointers.size>1)moved=true;
+ const el=e.target.closest('.stool')||V;el.setPointerCapture(e.pointerId)
+});
+V.addEventListener('pointermove',e=>{
+ const a=pointers.get(e.pointerId);if(!a)return;
+ const m=pos(e);if(!moved&&Math.hypot(m.x-a.first.x,m.y-a.first.y)<4)return;
+ moved=true;V.classList.add('hold');
+ const before=center();pointers.set(e.pointerId,{...m,first:a.first});const after=center();
+ const target=before.d>0?limit(z*after.d/before.d,1,cap):z;
+ tx=after.x+(tx-before.x)*target/z;ty=after.y+(ty-before.y)*target/z;z=target;pan()
+});
+function end(e){if(!pointers.delete(e.pointerId))return;if(!pointers.size)V.classList.remove('hold');blockClick=moved}
+for(let n of ['pointerup','pointercancel','lostpointercapture'])V.addEventListener(n,end);
+V.addEventListener('click',e=>{if(blockClick&&e.detail){e.preventDefault();e.stopPropagation()}},true);
+V.addEventListener('dblclick',e=>{if(!e.target.closest('.stool')){let a=pos(e);if(z>1.05)fit();else zoom(Math.max(2,.55/unit),a.x,a.y)}});
+V.addEventListener('keydown',e=>{
+ const actions={'+':()=>zoom(1.35),'=':()=>zoom(1.35),'-':()=>zoom(1/1.35),'0':fit,Home:fit,ArrowRight:()=>tx-=75,ArrowLeft:()=>tx+=75,ArrowUp:()=>ty+=75,ArrowDown:()=>ty-=75};
+ if(actions[e.key]){e.preventDefault();actions[e.key]();pan()}
+});
+function layout(cols){
+ columns=cols;width=360+168*cols;W.style.width=width+'px';B.replaceChildren();
+ function strip(x,w,offset,y=0,h=1024,repeat=0){
+  let d=node('div','wood','');d.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px;background-position:-'+offset+'px -'+y+'px;';
+  if(repeat)d.style.backgroundSize=repeat+'px 1024px';B.append(d)
+ }
+ // Preserve both ends. Interior place settings sit on a regular 168px pitch.
+ if(cols===7){strip(0,1536,0);return}
+ let x=0,remain=cols;
+ strip(0,348,0);x=348;remain-=2;
+ while(remain){
+  let take=Math.min(5,remain),ox=(take===3?516:348);
+  strip(x,168*take,ox);
+  x+=168*take;remain-=take
+ }
+ strip(x,348,1188);
+ // The banquet runner carries complete dishes across joins between place settings.
+ let add=(cols-7)*168;
+ if(add===1344){
+  strip(0,1237,0,414,151);
+  strip(1237,324,325,414,151);
+  strip(1561,1319,217,414,151);
+ }else{
+  for(let p=0;p<add;){
+   let w=Math.min(672,add-p);strip(648+p,w,w===672?240:w===504?846:w===336?303:452,414,151);p+=w
+  }
+  strip(648+add,888,648,414,151);
+ }
+ for(let p=0;p<add;p+=504)strip(456+p,Math.min(504,add-p),445,846,178);
+ strip(456+add,1080,456,846,178);
+}
+const textMeasure=document.createElement('canvas').getContext('2d');textMeasure.font='bold 25px Arial';
+function pretty(name){
+ const i=name.indexOf(' ');return i<0?name:name.slice(0,i)+'\n'+name.slice(i+1)
+}
+function draw(){
+ const ids=Object.keys(seats).map(Number).filter(n=>Number.isSafeInteger(n)&&n>0).sort((a,b)=>a-b);
+ const last=ids.at(-1)||0;
+ if(last>Math.max(ids.length*100,10000)){
+   ready=false;$('notice').className='bad';$('notice').textContent='Некорректный номер места. Сообщите ГМ.';return
+ }
+ const count=Math.max(15,Math.ceil(last/2),extra);
+ const changed=count!==columns;
+ if(changed)layout(count);
+ P.replaceChildren();$('who').replaceChildren(new Option('Найти гостя',''));
+ for(let n of ids.slice().sort((a,b)=>label(a).localeCompare(label(b),'ru'))) $('who').add(new Option(label(n)+' · '+n,n));
+ for(let j=0;j<count*2;j++){
+ let n=j+1,c=seats[n],b=node('button','stool '+(j%2?'bottom':'top')+(c?' filled':'')+(owned(c)?' own':''),'');
+ b.id='s'+n;b.style.left=(264+Math.floor(j/2)*168)+'px';
+ b.setAttribute('aria-label','Место '+n+' · '+label(n));b.title='№ '+n+' · '+label(n);b.disabled=!ready;
+ const disk=node('span','disc',c?c.name.trim().split(/\s+/).map(v=>v[0]).slice(0,2).join('').toUpperCase():n);b.append(disk);
+ if(c){if(/^https:\/\//i.test(c.image)){const im=new Image();im.referrerPolicy='no-referrer';im.alt='';im.onerror=()=>im.remove();im.src=c.image;im.draggable=false;disk.append(im)}
+ const name=node('span','label',pretty(c.name));let longest=Math.max(...pretty(c.name).split('\n').map(v=>textMeasure.measureText(v).width));name.style.fontSize=Math.min(25,Math.max(14,Math.floor(25*141/longest)))+'px';b.append(name)}
+ b.onclick=()=>openSeat(n);b.addEventListener('focus',()=>{if(b.matches(':focus-visible')&&z>1.01)focusOn(n)});
+ P.append(b)}
+ let total=ids.length,root=total%100>=11&&total%100<=14?'гостей':total%10===1?'гость':[2,3,4].includes(total%10)?'гостя':'гостей';
+ $('total').textContent=total+' '+root;$('extend').disabled=!ready;
+ $('hint').textContent=moving?'Куда пересадить гостя? Выберите стул или удлините стол.':(innerWidth<650?'Разведите пальцы для приближения. Перетащите карту одним пальцем.':'Нажмите на номер, чтобы сесть. Масштаб меняется колёсиком мыши.');
+ if(moving){let cancel=node('button','','Отмена');cancel.onclick=()=>{moving=0;draw()};$('hint').append(cancel)}
+ if(changed)fit();else measure()
+}
+$('extend').onclick=()=>{extra=columns+1;draw();focusOn(columns*2-1)};
+$('who').onchange=e=>{const n=Number(e.target.value);if(n)focusOn(n);e.target.value=''};
+// Handle touch taps even when the browser suppresses a synthetic click just after a pinch.
+for(const key of ['fit','plus','minus','extend']){
+ const b=$(key);
+ let origin;
+ b.addEventListener('touchstart',e=>{origin=e.touches.length===1?e.touches[0]:null},{passive:true});
+ b.addEventListener('touchend',e=>{
+  const release=e.changedTouches[0];
+  if(!origin||e.touches.length||!release)return;
+  const isTap=Math.hypot(release.clientX-origin.clientX,release.clientY-origin.clientY)<10;
+  origin=null;
+  if(isTap&&e.cancelable){e.preventDefault();b.click()}
+ },{passive:false})
+}
+function openSeat(n){
+ if(busy)return;
+ $('zoomHere').hidden=false;$('zoomHere').onclick=()=>{$('dlg').close();focusOn(n)};selected=n;editing=seats[n];const c=editing;
+ $('login').hidden=true;$('book').hidden=!!c;$('manage').hidden=!owned(c);
+ $('msg').textContent='';$('heading').textContent='№ '+n+' · '+(c?.name||'Свободно');
+ const point=k=>'№ '+k+' — '+label(k);
+ $('around').textContent='Рядом: '+[n-2,n+2].filter(k=>k>0&&k<=columns*2).map(point).join(', ')+'. Напротив: '+point(n%2?n+1:n-1)+'.';
+ const src=seats[moving];if(!c){$('name').value=src?.name||'';$('image').value=src?.image||'';$('name').readOnly=$('image').readOnly=!!src;$('submit').textContent=src?'Пересесть сюда':'Занять место'}
+ $('dlg').showModal()
+}
+$('close').onclick=()=>$('dlg').close();$('move').onclick=()=>{moveId=editing.id;moving=selected;$('dlg').close();draw()};
+function error(e){return e.code==='auth/operation-not-allowed'?'Анонимный вход отключён. Сообщите ГМ.':e.code==='permission-denied'?'Нет доступа к рассадке. Сообщите ГМ.':e.code?'Не удалось подключиться или подтвердить вход. Проверьте настройки карты и сеть.':e.message}
+function check(a,from,to,c){
+ if(from&&(!a[from]||a[from].id!==c.id||a[from].owner!==c.owner||!owned(a[from])))throw Error('Это место уже изменилось. Откройте карту заново.');
+ if(to&&a[to])throw Error('Стул уже занят. Выберите другой.');
+}
+let busy=false,moveId=null;
+async function apply(from,to,c){if(busy)return;busy=true;
+ try{if(!ready)throw Error('Карта ещё не подключена.');$('submit').disabled=true;$('msg').textContent='Сохраняем…';await commit(from,to,c);moving=0;$('dlg').close();draw()}
+ catch(e){$('msg').textContent=error(e)}finally{busy=false;$('submit').disabled=false}}
+$('del').onclick=()=>{if(confirm('Освободить место № '+selected+'?'))apply(selected,0,editing)};
+$('book').onsubmit=e=>{e.preventDefault();let name=$('name').value.trim().replace(/\s+/g,' '),image=$('image').value.trim();
+ if(!name||image&&!/^https:\/\//i.test(image)){$('msg').textContent='Укажите имя. Для аватара нужна прямая HTTPS-ссылка.';return}
+ if(moving&&(!seats[moving]||!owned(seats[moving])||seats[moving].id!==moveId)){$('msg').textContent='Место уже изменилось. Отмените пересадку.';return}
+ if(!moving&&Object.values(seats).some(x=>x.name.toLowerCase()===name.toLowerCase())){$('msg').textContent='Такой гость уже есть. Нажмите на свою фишку для пересадки.';return}
+ apply(moving,selected,seats[moving]||{name,image,owner:uid,id:crypto.randomUUID(),createdAt:Date.now()})};
+if(demo){
+ const key='nora-game-rehearsal-v1';
+ function start(){seats={};moving=extra=0}
+ start();try{seats=JSON.parse(localStorage.getItem(key))||seats}catch{}
+ const save=()=>{try{localStorage.setItem(key,JSON.stringify(seats))}catch{}};
+ commit=async(f,t,c)=>{check(seats,f,t,c);if(f)delete seats[f];if(t)seats[t]=c;save()};
+ $('reset').hidden=false;$('reset').onclick=()=>{start();save();draw();fit()};
+ $('notice').textContent='Локальная репетиция';ready=true;draw()
+}else{
+ const firebaseConfig = {
+  apiKey: "AIzaSyDbMYr99XAJWtpVBzU2WBgham-o_RykEK8",
+  authDomain: "dnd-party-d2291.firebaseapp.com",
+  projectId: "dnd-party-d2291",
+  storageBucket: "dnd-party-d2291.firebasestorage.app",
+  messagingSenderId: "272197003899",
+  appId: "1:272197003899:web:8a524f19176aad729b90de"
+};
+const MASTER_UID = "j38gO3G1YlRgnG7Jg3gycK8QeoE3";
+
+
+const warn=e=>{ready=false;$('notice').textContent=error(e);$('notice').className='bad';draw()};
+$('notice').textContent='Подключаемся к общей карте…';draw();
+try{
+ const sdk='https://www.gstatic.com/firebasejs/12.4.0/firebase-';
+ const [{initializeApp},A,F]=await Promise.all(['app','auth','firestore'].map(m=>import(sdk+m+'.js')));
+ const playerApp=initializeApp(firebaseConfig,'burrow-christmas');
+ const gmApp=initializeApp(firebaseConfig,'burrow-christmas-gm');
+ const auth=A.getAuth(playerApp),gmAuth=A.initializeAuth(gmApp,{persistence:A.inMemoryPersistence});
+ const playerDb=F.getFirestore(playerApp),gmDb=F.getFirestore(gmApp);
+ let db,off,player;
+ const seat=n=>F.doc(db,'burrow_christmas_v1',String(n));
+ function connect(guest,forGM){
+  if(off)off();
+  db=forGM?gmDb:playerDb;uid=guest.uid;master=forGM;
+  ready=false;moving=0;$('dlg').close();$('master').hidden=false;
+  $('master').textContent=master?'Выйти из режима ГМ':'Вход ГМ';draw();
+  off=F.onSnapshot(F.collection(db,'burrow_christmas_v1'),{includeMetadataChanges:true},s=>{
+   const next={},byGuest=new Map();
+   s.forEach(doc=>{
+    const c=doc.data();
+    if(/^[1-9]\d*$/.test(doc.id)&&Number.isSafeInteger(+doc.id)&&typeof c.name==='string'&&c.name.trim()){
+     const key=JSON.stringify([c.owner,c.id]);
+     const prior=byGuest.get(key);
+     if(prior){
+      if(seats[doc.id]?.id===c.id&&seats[doc.id].owner===c.owner)return;
+      delete next[prior]
+     }
+     byGuest.set(key,doc.id);next[doc.id]=c
+    }
+   });
+   seats=next;ready=!s.metadata.fromCache;$('notice').className='';
+   $('notice').textContent=ready?(master?'Общая карта · ГМ':'Общая карта'):'Ожидаем связи с сервером…';draw()
+  },warn)
+ }
+ A.onAuthStateChanged(auth,async user=>{
+  if(!user){try{await A.signInAnonymously(auth)}catch(e){warn(e)}return}
+  player=user;if(!master)connect(player,false);
+ });
+ commit=(from,to,c)=>F.runTransaction(db,async tr=>{
+  const taken={};
+  for(const n of [from,to].filter(Boolean)){const snap=await tr.get(seat(n));if(snap.exists())taken[n]=snap.data()}
+  check(taken,from,to,c);
+  if(from)tr.delete(seat(from));if(to)tr.set(seat(to),c)
+ });
+ $('master').onclick=async()=>{
+  if(master){if(off)off();await A.signOut(gmAuth);connect(player,false);return}
+  $('zoomHere').hidden=$('manage').hidden=$('book').hidden=true;$('login').hidden=false;
+  $('heading').textContent='Вход ГМ';$('msg').textContent='';
+  $('around').textContent='Хозяева могут пересаживать гостей и освобождать места. Режим ГМ действует до выхода или перезагрузки страницы.';
+  $('dlg').showModal()
+ };
+ $('login').onsubmit=async e=>{
+  e.preventDefault();
+  try{
+   const {user}=await A.signInWithEmailAndPassword(gmAuth,$('mail').value.trim(),$('pass').value);
+   if(user.uid!==MASTER_UID){await A.signOut(gmAuth);$('msg').textContent='У этой учётной записи нет прав ГМ.';return}
+   connect(user,true)
+  }catch(e){$('msg').textContent='Не удалось войти. Проверьте данные ГМ и соединение.'}
+  finally{$('pass').value=''}
+ };
+}catch(e){warn(e)}
+
+}
+</script></html>
